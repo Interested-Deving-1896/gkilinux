@@ -18,5 +18,7 @@ jobs:
           python-version: "3.12"
       - name: Validate GKI overlay manifest
         run: python3 overlay_engine/validate.py overlays/manifest.json
+      - name: Validate candidate source inventory JSON
+        run: python3 -m json.tool sources/candidates.json > /dev/null
       - name: Run GKI overlay contract tests
         run: python3 -m unittest discover -s tests -p 'test_overlay_manifest.py' -v
