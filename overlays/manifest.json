@@ -1,0 +1,43 @@
+{
+  "contract_version": 1,
+  "engine": "shared-overlay-engine",
+  "family": "gkilinux",
+  "status": "inventory_pending",
+  "base": {
+    "id": "gki-base",
+    "source": {
+      "repository": "https://android.googlesource.com/kernel/common",
+      "revision": null,
+      "pin_status": "unresolved"
+    },
+    "owns": [
+      "shared orchestration",
+      "source provenance and immutable revision policy",
+      "patch ordering and evidence normalization",
+      "configuration validation",
+      "common GKI contract and adapter lifecycle"
+    ]
+  },
+  "overlay_policy": {
+    "inheritance": "base_contract_only",
+    "kernel_and_binary_sharing": false,
+    "implicit_vendor_module_compatibility": false,
+    "unknown_capabilities": "fail_closed",
+    "artifact_isolation": true,
+    "target_validation_required": true,
+    "proprietary_inputs_require_explicit_license_review": true,
+    "sensitive_artifacts": [
+      "vendor_modules",
+      "abi_kmi",
+      "boot",
+      "vendor_boot",
+      "init_boot",
+      "dtbo",
+      "device_tree",
+      "avb_keys",
+      "proprietary_components",
+      "device_configuration"
+    ]
+  },
+  "overlays": []
+}
