@@ -36,7 +36,7 @@ def validate(data):
         elif source.get("revision") is not None and not isinstance(source.get("revision"), str):
             errors.append("base.source.revision must be an immutable string or null")
         if isinstance(source, dict) and source.get("revision") is None and source.get("pin_status") != "unresolved":
-            errors.append("unresolved base revision must be explicit")
+            errors.append("base.source.pin_status must be 'unresolved' while the revision is null")
     policy = data.get("overlay_policy")
     if not isinstance(policy, dict):
         errors.append("overlay_policy is required")
@@ -53,9 +53,8 @@ def validate(data):
         for key, expected in fixed.items():
             if policy.get(key) != expected:
                 errors.append(f"overlay_policy.{key} must be {expected!r}")
-        for key in ("sensitive_artifacts",):
-            if not isinstance(policy.get(key), list) or not policy[key]:
-                errors.append(f"overlay_policy.{key} must be a non-empty array")
+        if not isinstance(policy.get("sensitive_artifacts"), list) or not policy["sensitive_artifacts"]:
+            errors.append("overlay_policy.sensitive_artifacts must be a non-empty array")
     overlays = data.get("overlays")
     if not isinstance(overlays, list):
         errors.append("overlays must be an array")
