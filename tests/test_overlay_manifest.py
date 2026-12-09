@@ -51,6 +51,12 @@ class GKIManifestTests(unittest.TestCase):
         candidate["overlays"] = [item, copy.deepcopy(item)]
         self.assertTrue(any("duplicate overlay id" in e for e in MODULE.validate(candidate)))
 
+    def test_nine_source_components_remain_unqualified_candidates(self):
+        sources = json.loads((ROOT / "sources" / "candidates.json").read_text())
+        self.assertEqual(len(sources["sources"]), 9)
+        self.assertTrue(all(item["pin_status"] == "candidate_only" for item in sources["sources"]))
+        self.assertTrue(all(len(item["observed_latest_commit"]) == 40 for item in sources["sources"]))
+
 
 if __name__ == "__main__":
     unittest.main()
