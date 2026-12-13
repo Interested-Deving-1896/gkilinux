@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://Interested-Deving-1896.github.io/gkilinux/schemas/overlay-manifest.schema.json",
+  "title": "Gkilinux Shared Overlay Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "engine",
+    "family",
+    "status",
+    "base",
+    "overlay_policy",
+    "overlays"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": 1
+    },
+    "engine": {
+      "const": "shared-overlay-engine"
+    },
+    "family": {
+      "const": "gkilinux"
+    },
+    "status": {
+      "enum": [
+        "inventory_pending",
+        "active"
+      ]
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source",
+        "owns"
+      ],
+      "properties": {
+        "id": {
+          "const": "gki-base"
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "revision",
+            "pin_status"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "revision": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+                }
+              ]
+            },
+            "pin_status": {
+              "enum": [
+                "unresolved",
+                "verified",
+                "reviewed"
+              ]
+            }
+          }
+        },
+        "owns": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "overlay_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inheritance",
+        "kernel_and_binary_sharing",
+        "implicit_vendor_module_compatibility",
+        "unknown_capabilities",
+        "artifact_isolation",
+        "target_validation_required",
+        "proprietary_inputs_require_explicit_license_review",
+        "sensitive_artifacts"
+      ],
+      "properties": {
+        "inheritance": {
+          "const": "base_contract_only"
+        },
+        "kernel_and_binary_sharing": {
+          "const": false
+        },
+        "implicit_vendor_module_compatibility": {
+          "const": false
+        },
+        "unknown_capabilities": {
+          "const": "fail_closed"
+        },
+        "artifact_isolation": {
+          "const": true
+        },
+        "target_validation_required": {
+          "const": true
+        },
+        "proprietary_inputs_require_explicit_license_review": {
+          "const": true
+        },
+        "sensitive_artifacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "display_name",
+          "source",
+          "revision",
+          "status",
+          "validation",
+          "capabilities",
+          "isolated_artifacts",
+          "artifact_namespace",
+          "abi_kmi",
+          "toolchain",
+          "defconfig",
+          "vendor_modules",
+          "boot_artifacts",
+          "license_review"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "display_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "revision": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "string",
+                "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "planned",
+              "experimental",
+              "existing_external_target",
+              "existing_project_target",
+              "design_only"
+            ]
+          },
+          "validation": {
+            "enum": [
+              "not_run",
+              "unknown",
+              "passed",
+              "failed"
+            ]
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "isolated_artifacts": {
+            "const": true
+          },
+          "artifact_namespace": {
+            "type": "string",
+            "minLength": 1
+          },
+          "abi_kmi": {
+            "type": "object"
+          },
+          "toolchain": {
+            "type": "object"
+          },
+          "defconfig": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vendor_modules": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "boot_artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "license_review": {
+            "enum": [
+              "pending",
+              "approved",
+              "not_required",
+              "rejected"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
