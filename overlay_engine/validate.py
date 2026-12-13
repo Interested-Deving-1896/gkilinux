@@ -190,8 +190,11 @@ def validate_candidates(data):
         if item.get("qualification_status") != "unqualified":
             errors.append(p + ".qualification_status must be unqualified until all evidence gates pass")
         gates = item.get("qualification_gates")
-        if not isinstance(gates, list) or set(gates) != {"provenance", "license", "branch_intent", "compatibility", "reproducibility"}:
-            errors.append(p + ".qualification_gates must enumerate all five required review gates")
+        required_gates = {"provenance", "license", "branch_intent", "compatibility", "reproducibility"}
+        if (not isinstance(gates, list) or len(gates) != 5
+                or any(not isinstance(gate, str) for gate in gates)
+                or set(gates) != required_gates):
+            errors.append(p + ".qualification_gates must enumerate each of the five required review gates exactly once")
         evidence = item.get("evidence_state")
         if not isinstance(evidence, str) or evidence not in {"partial", "unverified"}:
             errors.append(p + ".evidence_state must be partial or unverified")
