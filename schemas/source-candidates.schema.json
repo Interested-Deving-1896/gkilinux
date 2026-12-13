@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://Interested-Deving-1896.github.io/gkilinux/schemas/source-candidates.schema.json",
+  "title": "Gkilinux Candidate Source Inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "family",
+    "status",
+    "note",
+    "sources"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "family": {
+      "const": "gkilinux"
+    },
+    "status": {
+      "const": "candidate_source_inventory"
+    },
+    "note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "repository",
+          "default_branch",
+          "observed_latest_commit",
+          "pin_status",
+          "role",
+          "qualification",
+          "qualification_status",
+          "evidence_state",
+          "qualification_gates"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repository": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://"
+          },
+          "default_branch": {
+            "type": "string",
+            "minLength": 1
+          },
+          "observed_latest_commit": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$"
+          },
+          "pin_status": {
+            "const": "candidate_only"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qualification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "qualification_status": {
+            "const": "unqualified"
+          },
+          "evidence_state": {
+            "enum": [
+              "partial",
+              "unverified"
+            ]
+          },
+          "qualification_gates": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "provenance",
+                "license",
+                "branch_intent",
+                "compatibility",
+                "reproducibility"
+              ]
+            },
+            "minItems": 5,
+            "maxItems": 5
+          }
+        }
+      }
+    }
+  }
+}
