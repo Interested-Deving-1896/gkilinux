@@ -58,5 +58,41 @@ class GKIManifestTests(unittest.TestCase):
         self.assertTrue(all(len(item["observed_latest_commit"]) == 40 for item in sources["sources"]))
 
 
+    def test_malformed_family_status_returns_errors_not_type_error(self):
+        candidate = copy.deepcopy(self.manifest)
+        candidate["status"] = []
+        self.assertTrue(MODULE.validate(candidate))
+
+    def test_non_immutable_overlay_revision_is_rejected(self):
+        item = {
+            "id": "device-a", "display_name": "Device A", "source": "https://example.invalid/a",
+            "revision": "main", "status": "planned", "validation": "not_run", "capabilities": [],
+            "isolated_artifacts": True, "artifact_namespace": "device-a", "abi_kmi": {},
+            "toolchain": {}, "defconfig": "pending", "vendor_modules": [], "boot_artifacts": [],
+            "license_review": "pending"
+        }
+        candidate = copy.deepcopy(self.manifest)
+        candidate["overlays"] = [item]
+        self.assertTrue(any("full immutable commit" in e for e in MODULE.validate(candidate)))
+
+    def test_candidate_inventory_has_explicit_unqualified_gates(self):
+        sources = json.loads((ROOT / "sources" / "candidates.json").read_text())
+        self.assertEqual(MODULE.validate_candidates(sources), [])
+        self.assertTrue(all(item["qualification_status"] == "unqualified" for item in sources["sources"]))
+        self.assertTrue(all(set(item["qualification_gates"]) == {
+            "provenance", "license", "branch_intent", "compatibility", "reproducibility"
+        } for item in sources["sources"]))
+
+    def test_candidate_cannot_be_promoted_by_changing_pin_status_alone(self):
+        sources = json.loads((ROOT / "sources" / "candidates.json").read_text())
+        sources["sources"][0]["pin_status"] = "approved"
+        self.assertTrue(any("candidate_only" in e for e in MODULE.validate_candidates(sources)))
+
+    def test_malformed_candidate_shapes_are_rejected(self):
+        sources = json.loads((ROOT / "sources" / "candidates.json").read_text())
+        sources["sources"][0]["qualification_gates"] = None
+        self.assertTrue(MODULE.validate_candidates(sources))
+
+
 if __name__ == "__main__":
     unittest.main()
