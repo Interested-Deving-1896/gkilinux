@@ -11,7 +11,7 @@
       "observed_latest_commit": "d0ca82fc403752343ae4a3744e11452ae32a04c7",
       "pin_status": "candidate_only",
       "role": "Android Common Kernel/GKI baseline candidate",
-      "qualification": "Fork branch is named droidian; verify ancestry and branch intent before treating as canonical GKI base.",
+      "qualification": "Observed README describes Android Common Kernel patch-submission policy. The recorded droidian branch is not established as the canonical GKI base; no LICENSE file was found at the observed commit, and fork ancestry/current branch head remain unverified.",
       "qualification_status": "unqualified",
       "evidence_state": "partial",
       "qualification_gates": [
@@ -29,9 +29,9 @@
       "observed_latest_commit": "ac00cd9f1a89ce129af6ca1ae101a2ed266ebe74",
       "pin_status": "candidate_only",
       "role": "ARMv8.3 GKI driver/module template",
-      "qualification": "Upstream README describes a rooted-device-oriented driver template and llvm-msvc/WSL toolchain; inspect licensing and build reproducibility.",
+      "qualification": "Observed README describes an ARMv8.3 GKI driver template using llvm-msvc/WSL; LICENSE at the observed commit is MIT. Review driver provenance, actual toolchain reproducibility, target ABI/KMI, and license obligations before reuse.",
       "qualification_status": "unqualified",
-      "evidence_state": "unverified",
+      "evidence_state": "partial",
       "qualification_gates": [
         "provenance",
         "license",
@@ -47,7 +47,7 @@
       "observed_latest_commit": "c6d723c8b33beb5d6b3207f68015387454a102b1",
       "pin_status": "candidate_only",
       "role": "Android kernel/module build action",
-      "qualification": "README advertises ARM64 and x86_64 plus Android 12–16 GKI branches; independently validate action inputs and supported toolchains.",
+      "qualification": "Observed README advertises aarch64 and x86_64 and Android 12–16 GKI kernel branches; LICENSE at the observed commit is GPL-3.0. Inspect action implementation, dependency pinning, permissions, build reproducibility, and supported target matrix.",
       "qualification_status": "unqualified",
       "evidence_state": "partial",
       "qualification_gates": [
@@ -65,7 +65,7 @@
       "observed_latest_commit": "e9aa885e4364403f2af87936d2d1caf8ebcb73ee",
       "pin_status": "candidate_only",
       "role": "AOSP GKI build automation",
-      "qualification": "README identifies ARM64-only build status; do not extend its support claims to x86_64.",
+      "qualification": "Observed README explicitly labels build status ARM64-only; LICENSE at the observed commit is GPL-3.0. Treat as ARM64-only evidence and inspect workflow inputs, branch coverage, provenance, and reproducibility.",
       "qualification_status": "unqualified",
       "evidence_state": "partial",
       "qualification_gates": [
@@ -83,7 +83,7 @@
       "observed_latest_commit": "caea18224ce3c0f9a56010832fedd40443970fa7",
       "pin_status": "candidate_only",
       "role": "KernelSU-Next/SUSFS integration candidate",
-      "qualification": "README was not available at discovery time; validate contents, target device, Android release, kernel branch, and license before use.",
+      "qualification": "README.md and LICENSE were unavailable at the observed commit. Do not infer compatibility or license; inspect source tree, upstream provenance, supported kernel branches, and target-specific constraints.",
       "qualification_status": "unqualified",
       "evidence_state": "unverified",
       "qualification_gates": [
@@ -101,7 +101,7 @@
       "observed_latest_commit": "e4d47794030706a43bb7206c2dad50f3e0dde9ae",
       "pin_status": "candidate_only",
       "role": "GKI LXC/Docker configuration and patch candidate",
-      "qualification": "README states Android 12 / 5.10 only; keep this target-specific and do not generalize to newer GKI branches.",
+      "qualification": "Observed README limits support to Android 12 / kernel 5.10; LICENSE at the observed commit is LGPL-2.1. Keep scope restricted to that stated target and inspect patch provenance, compatibility, and license obligations.",
       "qualification_status": "unqualified",
       "evidence_state": "partial",
       "qualification_gates": [
@@ -119,7 +119,7 @@
       "observed_latest_commit": "b02376a0bc811e8c426060a3db02216991d6d86f",
       "pin_status": "candidate_only",
       "role": "Legacy/pre-GKI kernel build candidate",
-      "qualification": "README was not available at discovery time; branch gale is not assumed to be GKI-compatible.",
+      "qualification": "README.md and LICENSE were unavailable at the observed commit. The gale branch is not assumed GKI-compatible; inspect repository history, branch intent, source provenance, and license before assigning a role.",
       "qualification_status": "unqualified",
       "evidence_state": "unverified",
       "qualification_gates": [
@@ -137,9 +137,9 @@
       "observed_latest_commit": "a349313d588c49b9435363d4ea4612d268f5f77b",
       "pin_status": "candidate_only",
       "role": "GKI KernelSU/SUSFS build candidate",
-      "qualification": "README describes multiple kernel families including GKI, Sultan, and OnePlus; isolate GKI scope and review licensing/provenance.",
+      "qualification": "Observed README describes multiple kernel families, including GKI, Sultan, and OnePlus; no LICENSE file was found at the observed commit. Separate GKI-only inputs and establish upstream provenance, license, supported target revisions, and compatibility.",
       "qualification_status": "unqualified",
-      "evidence_state": "unverified",
+      "evidence_state": "partial",
       "qualification_gates": [
         "provenance",
         "license",
@@ -155,9 +155,9 @@
       "observed_latest_commit": "1e053ba8066d43074d50c07cc12f21ed58b55db6",
       "pin_status": "candidate_only",
       "role": "Android GKI builder/orchestration candidate",
-      "qualification": "Repository documentation is incomplete; inspect implementation and origin before assigning a production role.",
+      "qualification": "Observed README contains placeholder/pending architecture and usage documentation; LICENSE at the observed commit is GPL-3.0. Implementation, provenance, branch purpose, and reproducible build behavior remain unreviewed.",
       "qualification_status": "unqualified",
-      "evidence_state": "unverified",
+      "evidence_state": "partial",
       "qualification_gates": [
         "provenance",
         "license",
