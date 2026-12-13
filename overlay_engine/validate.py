@@ -20,8 +20,11 @@ def _is_text(value):
 def _is_https_url(value):
     if not _is_text(value):
         return False
-    parsed = urlparse(value)
-    return parsed.scheme == "https" and bool(parsed.netloc) and not parsed.username and not parsed.password
+    try:
+        parsed = urlparse(value)
+        return parsed.scheme == "https" and bool(parsed.netloc) and not parsed.username and not parsed.password
+    except ValueError:
+        return False
 
 
 def validate(data):
@@ -36,7 +39,7 @@ def validate(data):
     if data.get("family") != "gkilinux":
         errors.append("family must be gkilinux")
     family_status = data.get("status")
-    if family_status not in {"inventory_pending", "active"}:
+    if not isinstance(family_status, str) or family_status not in {"inventory_pending", "active"}:
         errors.append("status must be inventory_pending or active")
 
     base = data.get("base")
@@ -190,7 +193,7 @@ def validate_candidates(data):
         if not isinstance(gates, list) or set(gates) != {"provenance", "license", "branch_intent", "compatibility", "reproducibility"}:
             errors.append(p + ".qualification_gates must enumerate all five required review gates")
         evidence = item.get("evidence_state")
-        if evidence not in {"partial", "unverified"}:
+        if not isinstance(evidence, str) or evidence not in {"partial", "unverified"}:
             errors.append(p + ".evidence_state must be partial or unverified")
     return errors
 
