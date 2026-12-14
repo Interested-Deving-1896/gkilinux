@@ -39,6 +39,16 @@ class GKIManifestTests(unittest.TestCase):
         candidate["base"]["source"]["pin_status"] = "guessed"
         self.assertTrue(any("pin_status" in e for e in MODULE.validate(candidate)))
 
+    def test_base_required_fields_are_enforced_by_runtime_validator(self):
+        candidate = copy.deepcopy(self.manifest)
+        del candidate["base"]["owns"]
+        errors = MODULE.validate(candidate)
+        self.assertTrue(any("base missing fields" in e for e in errors))
+        candidate = copy.deepcopy(self.manifest)
+        del candidate["base"]["source"]["revision"]
+        errors = MODULE.validate(candidate)
+        self.assertTrue(any("base.source missing fields" in e for e in errors))
+
     def test_duplicate_overlay_ids_are_rejected(self):
         item = {
             "id": "aosp-device-a", "display_name": "Device A", "source": "https://example.invalid/a",
