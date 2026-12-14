@@ -47,12 +47,21 @@ def validate(data):
     if not isinstance(base, dict):
         errors.append("base must be an object")
     else:
+        missing_base = {"id", "source", "owns"} - set(base)
+        if missing_base:
+            errors.append("base missing fields: " + ", ".join(sorted(missing_base)))
         if base.get("id") != "gki-base":
             errors.append("base.id must be gki-base")
+        owns = base.get("owns")
+        if not isinstance(owns, list) or any(not _is_text(x) for x in owns):
+            errors.append("base.owns must be an array of non-empty strings")
         base_source = base.get("source")
         if not isinstance(base_source, dict):
             errors.append("base.source must be an object")
         else:
+            missing_source = {"repository", "revision", "pin_status"} - set(base_source)
+            if missing_source:
+                errors.append("base.source missing fields: " + ", ".join(sorted(missing_source)))
             if not _is_https_url(base_source.get("repository")):
                 errors.append("base.source.repository must be an HTTPS URL")
             revision = base_source.get("revision")
