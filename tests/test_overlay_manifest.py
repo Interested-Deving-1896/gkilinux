@@ -49,6 +49,11 @@ class GKIManifestTests(unittest.TestCase):
         errors = MODULE.validate(candidate)
         self.assertTrue(any("base.source missing fields" in e for e in errors))
 
+    def test_repository_url_rejects_malformed_https_authority(self):
+        candidate = copy.deepcopy(self.manifest)
+        candidate["base"]["source"]["repository"] = "https://example.com:invalid/repository"
+        self.assertTrue(any("repository must be an HTTPS URL" in e for e in MODULE.validate(candidate)))
+
     def test_unhashable_overlay_status_returns_validation_error(self):
         candidate = copy.deepcopy(self.manifest)
         item = {
