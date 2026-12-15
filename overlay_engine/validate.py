@@ -69,7 +69,7 @@ def validate(data):
                 errors.append("base.source.revision must be a full 40- or 64-character hexadecimal commit or null")
             if revision is None and base_source.get("pin_status") != "unresolved":
                 errors.append("base.source.pin_status must be unresolved while revision is null")
-            if revision is not None and base_source.get("pin_status") not in {"verified", "reviewed"}:
+            if revision is not None and (not isinstance(base_source.get("pin_status"), str) or base_source.get("pin_status") not in {"verified", "reviewed"}):
                 errors.append("a pinned base revision requires pin_status verified or reviewed")
 
     policy = data.get("overlay_policy")
@@ -127,7 +127,7 @@ def validate(data):
         status = item.get("status")
         if not isinstance(status, str) or status not in OVERLAY_STATUSES:
             errors.append(p + ".status is invalid")
-        if revision is None and status not in {"planned", "design_only"}:
+        if revision is None and (not isinstance(status, str) or status not in {"planned", "design_only"}):
             errors.append(p + " cannot claim a target status without an immutable source revision")
         validation = item.get("validation")
         if not isinstance(validation, str) or validation not in VALIDATION_STATES:
