@@ -49,6 +49,22 @@ class GKIManifestTests(unittest.TestCase):
         errors = MODULE.validate(candidate)
         self.assertTrue(any("base.source missing fields" in e for e in errors))
 
+    def test_manifest_rejects_unknown_fields_like_its_schema(self):
+        candidate = copy.deepcopy(self.manifest)
+        candidate["unexpected"] = True
+        self.assertTrue(any("unknown fields" in e for e in MODULE.validate(candidate)))
+        candidate = copy.deepcopy(self.manifest)
+        candidate["base"]["unexpected"] = True
+        self.assertTrue(any("base has unknown fields" in e for e in MODULE.validate(candidate)))
+
+    def test_candidate_inventory_rejects_unknown_fields_like_its_schema(self):
+        sources = json.loads((ROOT / "sources" / "candidates.json").read_text())
+        sources["unexpected"] = True
+        self.assertTrue(any("unknown fields" in e for e in MODULE.validate_candidates(sources)))
+        sources = json.loads((ROOT / "sources" / "candidates.json").read_text())
+        sources["sources"][0]["unexpected"] = True
+        self.assertTrue(any("unknown fields" in e for e in MODULE.validate_candidates(sources)))
+
     def test_repository_url_rejects_malformed_https_authority(self):
         candidate = copy.deepcopy(self.manifest)
         candidate["base"]["source"]["repository"] = "https://example.com:invalid/repository"
