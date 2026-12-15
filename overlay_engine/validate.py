@@ -22,7 +22,19 @@ def _is_https_url(value):
         return False
     try:
         parsed = urlparse(value)
-        return parsed.scheme == "https" and bool(parsed.netloc) and not parsed.username and not parsed.password
+        # Accessing .port validates numeric range and syntax; hostname rejects empty authorities.
+        hostname = parsed.hostname
+        port = parsed.port
+        return (
+            parsed.scheme == "https"
+            and bool(hostname)
+            and not parsed.username
+            and not parsed.password
+            and not any(character.isspace() for character in value)
+            and not parsed.query
+            and not parsed.fragment
+            and (port is None or 1 <= port <= 65535)
+        )
     except ValueError:
         return False
 
