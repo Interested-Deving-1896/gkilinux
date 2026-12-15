@@ -17,6 +17,11 @@ def _is_text(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+def _unknown_fields(value, allowed):
+    """Return unexpected object keys in stable order."""
+    return sorted(set(value) - set(allowed))
+
+
 def _is_https_url(value):
     if not _is_text(value):
         return False
@@ -44,6 +49,9 @@ def validate(data):
     errors = []
     if not isinstance(data, dict):
         return ["manifest must be a JSON object"]
+    unknown = _unknown_fields(data, {"contract_version", "engine", "family", "status", "base", "overlay_policy", "overlays"})
+    if unknown:
+        errors.append("manifest has unknown fields: " + ", ".join(unknown))
     if type(data.get("contract_version")) is not int or data["contract_version"] != 1:
         errors.append("contract_version must be integer 1")
     if data.get("engine") != "shared-overlay-engine":
@@ -59,6 +67,9 @@ def validate(data):
     if not isinstance(base, dict):
         errors.append("base must be an object")
     else:
+        unknown = _unknown_fields(base, {"id", "source", "owns"})
+        if unknown:
+            errors.append("base has unknown fields: " + ", ".join(unknown))
         missing_base = {"id", "source", "owns"} - set(base)
         if missing_base:
             errors.append("base missing fields: " + ", ".join(sorted(missing_base)))
@@ -71,6 +82,9 @@ def validate(data):
         if not isinstance(base_source, dict):
             errors.append("base.source must be an object")
         else:
+            unknown = _unknown_fields(base_source, {"repository", "revision", "pin_status"})
+            if unknown:
+                errors.append("base.source has unknown fields: " + ", ".join(unknown))
             missing_source = {"repository", "revision", "pin_status"} - set(base_source)
             if missing_source:
                 errors.append("base.source missing fields: " + ", ".join(sorted(missing_source)))
@@ -88,6 +102,13 @@ def validate(data):
     if not isinstance(policy, dict):
         errors.append("overlay_policy must be an object")
     else:
+        unknown = _unknown_fields(policy, {
+            "inheritance", "kernel_and_binary_sharing", "implicit_vendor_module_compatibility",
+            "unknown_capabilities", "artifact_isolation", "target_validation_required",
+            "proprietary_inputs_require_explicit_license_review", "sensitive_artifacts"
+        })
+        if unknown:
+            errors.append("overlay_policy has unknown fields: " + ", ".join(unknown))
         fixed = {
             "inheritance": "base_contract_only",
             "kernel_and_binary_sharing": False,
@@ -119,6 +140,9 @@ def validate(data):
         if not isinstance(item, dict):
             errors.append(p + " must be an object")
             continue
+        unknown = _unknown_fields(item, required)
+        if unknown:
+            errors.append(p + " has unknown fields: " + ", ".join(unknown))
         missing = required - set(item)
         if missing:
             errors.append(p + " missing fields: " + ", ".join(sorted(missing)))
@@ -169,6 +193,9 @@ def validate_candidates(data):
     errors = []
     if not isinstance(data, dict):
         return ["candidate inventory must be a JSON object"]
+    unknown = _unknown_fields(data, {"schema_version", "family", "status", "note", "sources"})
+    if unknown:
+        errors.append("candidate inventory has unknown fields: " + ", ".join(unknown))
     if type(data.get("schema_version")) is not int or data["schema_version"] != 1:
         errors.append("schema_version must be integer 1")
     if data.get("family") != "gkilinux":
@@ -186,6 +213,10 @@ def validate_candidates(data):
         if not isinstance(item, dict):
             errors.append(p + " must be an object")
             continue
+        candidate_allowed = CANDIDATE_FIELDS | {"qualification_status", "evidence_state", "qualification_gates"}
+        unknown = _unknown_fields(item, candidate_allowed)
+        if unknown:
+            errors.append(p + " has unknown fields: " + ", ".join(unknown))
         missing = CANDIDATE_FIELDS - set(item)
         if missing:
             errors.append(p + " missing fields: " + ", ".join(sorted(missing)))
