@@ -49,6 +49,25 @@ class GKIManifestTests(unittest.TestCase):
         errors = MODULE.validate(candidate)
         self.assertTrue(any("base.source missing fields" in e for e in errors))
 
+    def test_unhashable_overlay_status_returns_validation_error(self):
+        candidate = copy.deepcopy(self.manifest)
+        item = {
+            "id": "device-a", "display_name": "Device A", "source": "https://example.invalid/a",
+            "revision": None, "status": [], "validation": "not_run", "capabilities": [],
+            "isolated_artifacts": True, "artifact_namespace": "device-a", "abi_kmi": {},
+            "toolchain": {}, "defconfig": "pending", "vendor_modules": [], "boot_artifacts": [],
+            "license_review": "pending"
+        }
+        candidate["overlays"] = [item]
+        self.assertTrue(any("status is invalid" in e for e in MODULE.validate(candidate)))
+
+    def test_unhashable_base_pin_status_returns_validation_error(self):
+        candidate = copy.deepcopy(self.manifest)
+        candidate["base"]["source"]["revision"] = "a" * 40
+        candidate["base"]["source"]["pin_status"] = []
+        self.assertTrue(MODULE.validate(candidate))
+
+
     def test_duplicate_overlay_ids_are_rejected(self):
         item = {
             "id": "aosp-device-a", "display_name": "Device A", "source": "https://example.invalid/a",
