@@ -33,6 +33,7 @@ def _is_https_url(value):
         return (
             parsed.scheme == "https"
             and bool(hostname)
+            and "@" not in parsed.netloc
             and not parsed.username
             and not parsed.password
             and not any(character.isspace() for character in value)
