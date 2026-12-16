@@ -70,6 +70,11 @@ class GKIManifestTests(unittest.TestCase):
         candidate["base"]["source"]["repository"] = "https://example.com:invalid/repository"
         self.assertTrue(any("repository must be an HTTPS URL" in e for e in MODULE.validate(candidate)))
 
+    def test_repository_url_rejects_empty_user_information(self):
+        candidate = copy.deepcopy(self.manifest)
+        candidate["base"]["source"]["repository"] = "https://@example.com/repository"
+        self.assertTrue(any("repository must be an HTTPS URL" in e for e in MODULE.validate(candidate)))
+
     def test_unhashable_overlay_status_returns_validation_error(self):
         candidate = copy.deepcopy(self.manifest)
         item = {
