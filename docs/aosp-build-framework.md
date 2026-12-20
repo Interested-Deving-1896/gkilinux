@@ -2,7 +2,7 @@
 
 ## Decision
 
-Gkilinux adopts [incus-waydroid-toolkit](https://github.com/Interested-Deving-1896/incus-waydroid-toolkit) as the **proposed common orchestration and Incus integration layer** for AOSP and Android-derived build targets. It is not the authoritative source for Android platform code, Android Common Kernel/GKI, downstream distributions, device trees, vendor components, or proprietary inputs.
+Gkilinux adopts [BDFS](https://github.com/Interested-Deving-1896/btrfs-dwarfs-framework) as the **shared OS build-engine layer** for Android/AOSP alongside its Debian, Devuan, and Ubuntu pipeline families. BDFS is responsible for the Android family backend and build lifecycle; Gkilinux remains authoritative for GKI base/overlay contracts, target/source inventory, and qualification policy. [incus-waydroid-toolkit](https://github.com/Interested-Deving-1896/incus-waydroid-toolkit) is a consumer-facing Waydroid/Incus integration and delegates build requests to BDFS. Neither BDFS nor the toolkit replaces upstream AOSP, kernel, or downstream source authorities.
 
 This is an architecture contract and source-mapping plan. It does not assert that every listed stack already has a working build backend, that the toolkit currently performs complete source builds, or that any target is qualified.
 
@@ -24,7 +24,7 @@ The toolkit's LICENSE file is GNU GPL version 3. Any code reuse, linking, packag
 | Authoritative source | Each upstream project | Source code, manifest branches/tags, release policy and upstream provenance |
 | Qualification | Gkilinux gates plus independent review | License, provenance, reproducibility, compatibility, security and target-specific test evidence |
 
-Gkilinux must remain usable without treating toolkit-specific implementation details as source authority. Backend adapters should be replaceable and must expose a stable, versioned interface.
+Gkilinux must remain usable without treating BDFS or toolkit implementation details as source authority. BDFS family backends must be independently versioned; consumer adapters must expose stable, versioned interfaces.
 
 ## Source-of-truth rules
 
