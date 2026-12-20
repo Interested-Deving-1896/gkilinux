@@ -62,7 +62,7 @@ Do not infer that one AOSP manifest covers all derivatives. Each family may use 
 
 BDFS owns the common build lifecycle: resolve, acquire, prepare, build, package, attest, and qualify. Android is a distinct family backend, not a special case inside Debian/Devuan/Ubuntu packaging. It must consume Gkilinux's approved target/source metadata while preserving upstream source authority.
 
-The Waydroid Toolkit adapter uses the proposed `bdfs.android-build.v1` protocol, invoked as `bdfs build android --request-stdin`. The request is JSON on stdin, the image manifest is JSON on stdout, and logs are written to stderr. BDFS must implement and test this command before the toolkit adapter can perform a real build. The adapter does not install a build engine, invoke `penguins-eggs`, or forward arbitrary shell arguments.
+The Waydroid Toolkit adapter uses the proposed `bdfs.android-build.v1` protocol, invoked as `bdfs-os build android --request-stdin`. The request is JSON on stdin, the image manifest is JSON on stdout, and logs are written to stderr. BDFS must implement and test this dedicated `bdfs-os` command before the toolkit adapter can perform a real build. The existing `bdfs` executable is the BTRFS/DwarFS filesystem-management CLI, and `eggs-ai` is a separate Penguins-Eggs AI assistant; neither is the OS build service. The adapter does not install a build engine, invoke `penguins-eggs`, or forward arbitrary shell arguments.
 
 The backend must not auto-install floating global dependencies, resolve moving branches during a release build, or share product/device artifacts or signing material implicitly.
 
