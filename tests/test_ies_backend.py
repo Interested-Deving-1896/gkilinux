@@ -14,11 +14,12 @@ class IESBackendManifestTests(unittest.TestCase):
         self.assertEqual(data["ies"]["architecture_status"], "draft_unmerged")
         self.assertEqual(data["adapter_status"], "contract_only")
         self.assertIs(data["production_enabled"], False)
-        self.assertEqual(set(data["targets"]), set(["gki_kernel_build","android_userspace"]))
+        self.assertEqual(set(data["targets"]), {"gki_kernel_build", "android_userspace"})
         for target in data["targets"].values():
             self.assertEqual(target["validation"], "not_run")
             self.assertIs(target["production_enabled"], False)
-        self.assertEqual(data["downstream_overlays"]["inventory_status"], "pending")\n        self.assertEqual(data["downstream_overlays"]["targets"], [])
+        self.assertEqual(data["downstream_overlays"]["inventory_status"], "pending")
+        self.assertEqual(data["downstream_overlays"]["targets"], [])
 
 
 if __name__ == "__main__":
