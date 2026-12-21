@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "family": "gkilinux",
+  "ies": {"repository": "Interested-Deving-1896/Incus-Engine-Subsystem", "architecture_pr": 26, "architecture_status": "draft_unmerged", "runtime_contract_pr": 17, "image_test_contract_pr": 19},
+  "adapter_status": "contract_only",
+  "production_enabled": false,
+  "source_sync_owner": "Interested-Deving-1896/fork-sync-all",
+  "targets": {
+    "gki_kernel_build": {"ies_component": "linux-toolkit", "adapter": "gkilinux-kernel-build", "availability": "build_artifact_only_until_exact_guest_backend_qualified", "validation": "not_run", "production_enabled": false},
+    "android_userspace": {"ies_component": "waydroid-toolkit", "adapter": "gkilinux-android-userspace", "availability": "separate_userspace_workload_only", "validation": "not_run", "production_enabled": false}
+  },
+  "downstream_overlays": {"inventory_status": "pending", "targets": []}
+}
