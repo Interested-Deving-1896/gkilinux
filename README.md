@@ -8,6 +8,10 @@ AOSP / Android Generic Kernel Image (GKI) family adapter for the Shared Overlay 
 
 Nine candidate source/tooling repositories have been inventoried in [sources/candidates.json](sources/candidates.json). These are composition candidates, not nine downstream overlays. Their observed commit IDs are discovery evidence only—not approved immutable pins. In particular, the Android Common Kernel fork's default branch is named `droidian`; the driver-template and build-action repositories need independent toolchain/license validation; the AOSP builder README advertises ARM64 only; the LXC/Docker patch candidate advertises Android 12 / 5.10 only; and the legacy `kernel_build@gale` candidate is not assumed GKI-compatible. Two candidate repositories had no README available during discovery, and `agb` documentation is incomplete.
 
+## Source candidate qualification
+
+A bounded read-only review of the nine candidate repositories is recorded in [docs/source-candidate-qualification.md](docs/source-candidate-qualification.md). It distinguishes README claims from verified build evidence, records missing or unresolved license/provenance information, and keeps all candidates unapproved. No source pins or downstream overlays are promoted by that review.
+
 ## Architecture
 
 - **GKI base:** common orchestration, source provenance, patch ordering, configuration validation, provider-neutral evidence, and adapter lifecycle.
