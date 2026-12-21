@@ -20,5 +20,9 @@ jobs:
         run: python3 overlay_engine/validate.py overlays/manifest.json
       - name: Validate candidate source inventory JSON
         run: python3 -m json.tool sources/candidates.json > /dev/null
+      - name: Validate IES backend declaration
+        run: python3 -m json.tool ies-backend.json > /dev/null
+      - name: Run IES backend contract tests
+        run: python3 -m unittest discover -s tests -p 'test_ies_backend.py' -v
       - name: Run GKI overlay contract tests
         run: python3 -m unittest discover -s tests -p 'test_overlay_manifest.py' -v
