@@ -1,0 +1,24 @@
+name: GKI overlay contract
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Validate GKI overlay manifest
+        run: python3 overlay_engine/validate.py overlays/manifest.json
+      - name: Validate candidate source inventory JSON
+        run: python3 -m json.tool sources/candidates.json > /dev/null
+      - name: Run GKI overlay contract tests
+        run: python3 -m unittest discover -s tests -p 'test_overlay_manifest.py' -v

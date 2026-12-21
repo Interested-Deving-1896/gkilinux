@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "family": "gkilinux",
+  "status": "candidate_source_inventory",
+  "note": "These are composition/tooling candidates, not downstream AOSP overlays. The observed commit IDs are discovery evidence only; none is accepted as a source pin until default-branch head, provenance, license, compatibility, and target purpose are reviewed.",
+  "sources": [
+    {
+      "id": "android-common-gki-base",
+      "repository": "https://github.com/Interested-Deving-1896/linux-android-gki-generic",
+      "default_branch": "droidian",
+      "observed_latest_commit": "d0ca82fc403752343ae4a3744e11452ae32a04c7",
+      "pin_status": "candidate_only",
+      "role": "Android Common Kernel/GKI baseline candidate",
+      "qualification": "Fork branch is named droidian; verify ancestry and branch intent before treating as canonical GKI base."
+    },
+    {
+      "id": "gki-driver-template",
+      "repository": "https://github.com/Interested-Deving-1896/android-kernel-driver-template",
+      "default_branch": "main",
+      "observed_latest_commit": "ac00cd9f1a89ce129af6ca1ae101a2ed266ebe74",
+      "pin_status": "candidate_only",
+      "role": "ARMv8.3 GKI driver/module template",
+      "qualification": "Upstream README describes a rooted-device-oriented driver template and llvm-msvc/WSL toolchain; inspect licensing and build reproducibility."
+    },
+    {
+      "id": "android-kernel-build-action",
+      "repository": "https://github.com/Interested-Deving-1896/android-kernel-build-action",
+      "default_branch": "main",
+      "observed_latest_commit": "c6d723c8b33beb5d6b3207f68015387454a102b1",
+      "pin_status": "candidate_only",
+      "role": "Android kernel/module build action",
+      "qualification": "README advertises ARM64 and x86_64 plus Android 12–16 GKI branches; independently validate action inputs and supported toolchains."
+    },
+    {
+      "id": "aosp-gki-builder",
+      "repository": "https://github.com/Interested-Deving-1896/aosp_kernel_gki_builder",
+      "default_branch": "ci",
+      "observed_latest_commit": "e9aa885e4364403f2af87936d2d1caf8ebcb73ee",
+      "pin_status": "candidate_only",
+      "role": "AOSP GKI build automation",
+      "qualification": "README identifies ARM64-only build status; do not extend its support claims to x86_64."
+    },
+    {
+      "id": "kernelsunext-susfs",
+      "repository": "https://github.com/Interested-Deving-1896/gki-kernelsunext-susfs",
+      "default_branch": "master",
+      "observed_latest_commit": "caea18224ce3c0f9a56010832fedd40443970fa7",
+      "pin_status": "candidate_only",
+      "role": "KernelSU-Next/SUSFS integration candidate",
+      "qualification": "README was not available at discovery time; validate contents, target device, Android release, kernel branch, and license before use."
+    },
+    {
+      "id": "gki-custom-lxc-docker",
+      "repository": "https://github.com/Interested-Deving-1896/android-gki-custom",
+      "default_branch": "main",
+      "observed_latest_commit": "e4d47794030706a43bb7206c2dad50f3e0dde9ae",
+      "pin_status": "candidate_only",
+      "role": "GKI LXC/Docker configuration and patch candidate",
+      "qualification": "README states Android 12 / 5.10 only; keep this target-specific and do not generalize to newer GKI branches."
+    },
+    {
+      "id": "legacy-kernel-build",
+      "repository": "https://github.com/Interested-Deving-1896/kernel_build",
+      "default_branch": "gale",
+      "observed_latest_commit": "b02376a0bc811e8c426060a3db02216991d6d86f",
+      "pin_status": "candidate_only",
+      "role": "Legacy/pre-GKI kernel build candidate",
+      "qualification": "README was not available at discovery time; branch gale is not assumed to be GKI-compatible."
+    },
+    {
+      "id": "kernelsu-susfs",
+      "repository": "https://github.com/Interested-Deving-1896/GKI_KernelSU_SUSFS",
+      "default_branch": "main",
+      "observed_latest_commit": "a349313d588c49b9435363d4ea4612d268f5f77b",
+      "pin_status": "candidate_only",
+      "role": "GKI KernelSU/SUSFS build candidate",
+      "qualification": "README describes multiple kernel families including GKI, Sultan, and OnePlus; isolate GKI scope and review licensing/provenance."
+    },
+    {
+      "id": "android-gki-builder-agb",
+      "repository": "https://github.com/Interested-Deving-1896/agb",
+      "default_branch": "main",
+      "observed_latest_commit": "1e053ba8066d43074d50c07cc12f21ed58b55db6",
+      "pin_status": "candidate_only",
+      "role": "Android GKI builder/orchestration candidate",
+      "qualification": "Repository documentation is incomplete; inspect implementation and origin before assigning a production role."
+    }
+  ]
+}
